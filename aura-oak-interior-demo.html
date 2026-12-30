@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura & Oak | Premium Interior Design Studio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0B0E',
+                            surface: '#141419',
+                            card: '#1A1A22',
+                            border: '#2A2A36',
+                            gold: '#C9A86A',
+                            goldHover: '#DFB76C',
+                            goldMuted: '#8A7343',
+                            light: '#F4F1EA',
+                            muted: '#9E9DA6'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styling & Glassmorphism */
+        body {
+            background-color: #0B0B0E;
+            color: #F4F1EA;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF0D0 0%, #C9A86A 50%, #9A7736 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #DFB76C 0%, #C9A86A 50%, #9A7736 100%);
+        }
+
+        .glass-panel {
+            background: rgba(26, 26, 34, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 168, 106, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(201, 168, 106, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A36;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C9A86A;
+        }
+
+        /* Before/After Slider Styling */
+        .ba-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        .ba-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .ba-resize {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+        }
+
+        /* Chatbot Animation */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(201, 168, 106, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(201, 168, 106, 0.8); }
+        }
+        .pulse-gold {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-panel border-b border-brand-border/40" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-brand-gold/40 flex items-center justify-center transition-transform group-hover:rotate-45">
+                    <i class="fa-solid fa-compass-drafting text-brand-gold text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl tracking-wider font-bold gold-gradient-text uppercase">Aura & Oak</span>
+                    <span class="text-[9px] tracking-[0.25em] text-brand-muted uppercase -mt-1">Interior Studio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-brand-light/80">
+                <a href="#about" class="hover:text-brand-gold transition-colors">About Studio</a>
+                <a href="#portfolio" class="hover:text-brand-gold transition-colors">Portfolio</a>
+                <a href="#products" class="hover:text-brand-gold transition-colors">Products & Rates</a>
+                <a href="#faq" class="hover:text-brand-gold transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors">Contact</a>
+            </div>
+
+            <!-- Header Action Buttons -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="tel:+18005559090" class="text-xs text-brand-muted hover:text-brand-gold flex items-center gap-2 border border-brand-border px-3 py-2 rounded-full transition-colors">
+                    <i class="fa-solid fa-phone text-brand-gold"></i> +1 (800) 555-9090
+                </a>
+                <button onclick="openBookingModal()" class="gold-gradient-bg text-brand-dark font-semibold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity">
+                    Book Consultation
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-brand-light hover:text-brand-gold text-xl focus:outline-none">
+                <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-b border-brand-border px-6 py-6 flex-col gap-4">
+            <a href="#about" onclick="toggleMobileMenu()" class="text-brand-light hover:text-brand-gold py-1">About Studio</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="text-brand-light hover:text-brand-gold py-1">Portfolio</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="text-brand-light hover:text-brand-gold py-1">Products & Pricing</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="text-brand-light hover:text-brand-gold py-1">FAQ</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-brand-light hover:text-brand-gold py-1">Contact Us</a>
+            <div class="pt-4 border-t border-brand-border flex flex-col gap-3">
+                <a href="tel:+18005559090" class="text-sm text-brand-gold flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Direct Line: +1 (800) 555-9090
+                </a>
+                <button onclick="toggleMobileMenu(); openBookingModal()" class="w-full gold-gradient-bg text-brand-dark font-semibold text-xs uppercase py-3 rounded-full">
+                    Book Free Consultation
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative min-h-screen pt-24 flex items-center justify-center overflow-hidden">
+        <!-- Background Hero Carousel Track -->
+        <div class="absolute inset-0 z-0">
+            <div id="hero-bg-1" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div id="hero-bg-2" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div id="hero-bg-3" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80');"></div>
+            <!-- Dynamic Dark Overlay Gradients -->
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-brand-dark/50"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8 space-y-8">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 border border-brand-gold/30 bg-brand-dark/60 backdrop-blur-md px-4 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                    <span class="text-xs tracking-widest text-brand-gold uppercase font-semibold">Award-Winning Architectural Interiors</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="font-serif text-4xl sm:text-6xl xl:text-7xl font-bold leading-tight tracking-tight">
+                    Crafting <span class="gold-gradient-text italic">Timeless</span> Luxury For Modern Living.
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-brand-muted text-base sm:text-lg max-w-2xl font-light leading-relaxed">
+                    We transform blank canvases into bespoke, architectural masterworks. Elevating residential homes, luxury penthouses, and commercial spaces through world-class craftsmanship and smart functionality.
+                </p>
+
+                <!-- Action CTA Group -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <button onclick="openBookingModal()" class="gold-gradient-bg text-brand-dark font-semibold text-sm tracking-wider uppercase px-8 py-4 rounded-full hover:shadow-[0_0_25px_rgba(201,168,106,0.4)] transition-all">
+                        <i class="fa-solid fa-calendar-check mr-2"></i> Get Free Consultation
+                    </button>
+                    <a href="#portfolio" class="glass-panel text-brand-light border border-brand-gold/30 font-medium text-sm tracking-wider uppercase px-8 py-4 rounded-full hover:border-brand-gold hover:text-brand-gold transition-all">
+                        Explore Our Projects
+                    </a>
+                </div>
+
+                <!-- Metrics Strip -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-brand-border/60 max-w-xl">
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-3xl font-bold text-brand-gold">14+</span>
+                        <span class="text-xs text-brand-muted uppercase tracking-wider">Years Experience</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-3xl font-bold text-brand-gold">320+</span>
+                        <span class="text-xs text-brand-muted uppercase tracking-wider">Completed Projects</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-3xl font-bold text-brand-gold">99%</span>
+                        <span class="text-xs text-brand-muted uppercase tracking-wider">Client Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Controller Floating Box -->
+            <div class="lg:col-span-4 hidden lg:flex flex-col items-end justify-center space-y-4">
+                <div class="glass-panel p-6 rounded-2xl max-w-xs space-y-4 border border-brand-gold/20">
+                    <p class="text-xs text-brand-gold uppercase tracking-widest font-semibold">Featured Showcase</p>
+                    <div id="hero-card-title" class="font-serif text-lg font-semibold text-brand-light">The Grand Azure Penthouse</div>
+                    <p id="hero-card-desc" class="text-xs text-brand-muted">Manhattan, NY • Minimalist Luxury</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <button onclick="setHeroSlide(0)" class="hero-dot w-3 h-3 rounded-full bg-brand-gold"></button>
+                        <button onclick="setHeroSlide(1)" class="hero-dot w-3 h-3 rounded-full bg-brand-border hover:bg-brand-gold/50 transition-colors"></button>
+                        <button onclick="setHeroSlide(2)" class="hero-dot w-3 h-3 rounded-full bg-brand-border hover:bg-brand-gold/50 transition-colors"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT US SECTION ================= -->
+    <section id="about" class="py-24 bg-brand-surface relative border-t border-brand-border/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Founder Photo Container -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative z-10 rounded-2xl overflow-hidden border border-brand-gold/20 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Lead Interior Architect Victoria Vance" class="w-full h-[500px] object-cover filter brightness-95 hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Decorative Golden Backing Card -->
+                    <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-brand-gold/30 rounded-2xl -z-0 hidden sm:block"></div>
+                    
+                    <div class="absolute bottom-6 left-6 z-20 glass-panel p-4 rounded-xl border border-brand-gold/30 max-w-xs">
+                        <p class="font-serif font-bold text-brand-light text-base">Victoria Vance</p>
+                        <p class="text-xs text-brand-gold uppercase tracking-wider">Founder & Principal Designer</p>
+                    </div>
+                </div>
+
+                <!-- Story & Philosophy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-brand-gold text-xs uppercase tracking-widest font-semibold">
+                        <i class="fa-solid fa-gem"></i> About Aura & Oak
+                    </div>
+                    
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-light">
+                        Where Spatial Innovation Meets <span class="gold-gradient-text italic">Unrivaled Elegance</span>.
+                    </h2>
+
+                    <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                        Founded in 2010 by award-winning architectural designer Victoria Vance, **Aura & Oak** has grown from a boutique design atelier into a premiere full-service interior studio. We believe your surroundings directly influence your peace, creativity, and lifestyle.
+                    </p>
+
+                    <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
+                        Our philosophy blends organic textures with contemporary clean lines, bespoke custom furniture, and state-of-the-art smart integration. Every project we undertake is meticulously tailored to encapsulate the user's unique identity.
+                    </p>
+
+                    <!-- Feature Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="glass-card p-4 rounded-xl border border-brand-border">
+                            <i class="fa-solid fa-drafting-compass text-brand-gold text-xl mb-2"></i>
+                            <h4 class="font-semibold text-brand-light text-sm mb-1">Tailored Architectural Planning</h4>
+                            <p class="text-xs text-brand-muted">Precision 3D renderings & space optimization customized to your spatial habits.</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-brand-border">
+                            <i class="fa-solid fa-couch text-brand-gold text-xl mb-2"></i>
+                            <h4 class="font-semibold text-brand-light text-sm mb-1">Bespoke Italian Craftsmanship</h4>
+                            <p class="text-xs text-brand-muted">Custom manufactured furniture, Italian marble accents, & artisan wall finishes.</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-brand-border">
+                            <i class="fa-solid fa-leaf text-brand-gold text-xl mb-2"></i>
+                            <h4 class="font-semibold text-brand-light text-sm mb-1">Sustainable & Smart Materials</h4>
+                            <p class="text-xs text-brand-muted">Eco-luxurious fabrics, low-VOC finishes, and integrated smart-lighting scenes.</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-brand-border">
+                            <i class="fa-solid fa-key text-brand-gold text-xl mb-2"></i>
+                            <h4 class="font-semibold text-brand-light text-sm mb-1">Turnkey Execution</h4>
+                            <p class="text-xs text-brand-muted">From structural civil work to final decorative styling, completely hassle-free.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PORTFOLIO / OUR PROJECTS SECTION ================= -->
+    <section id="portfolio" class="py-24 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold block mb-2">Curated Portfolio</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-light">Our Featured <span class="gold-gradient-text italic">Masterpieces</span></h2>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button onclick="filterProjects('all')" class="project-filter-btn active font-medium text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-brand-gold bg-brand-gold text-brand-dark transition-all">All Projects</button>
+                    <button onclick="filterProjects('residential')" class="project-filter-btn font-medium text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-brand-border text-brand-muted hover:border-brand-gold hover:text-brand-light transition-all">Residential</button>
+                    <button onclick="filterProjects('kitchen')" class="project-filter-btn font-medium text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-brand-border text-brand-muted hover:border-brand-gold hover:text-brand-light transition-all">Modular Kitchens</button>
+                    <button onclick="filterProjects('commercial')" class="project-filter-btn font-medium text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-brand-border text-brand-muted hover:border-brand-gold hover:text-brand-light transition-all">Commercial & Office</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Project Card 1 -->
+                <div class="project-item residential group glass-card rounded-2xl overflow-hidden cursor-pointer" onclick="openProjectModal('penthouse')">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Penthouse" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 backdrop-blur-md text-brand-gold text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-brand-gold/30">Residential</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-light group-hover:text-brand-gold transition-colors mb-1">The Velvet Skyline Penthouse</h3>
+                        <p class="text-xs text-brand-muted mb-4">Manhattan, NY • Warm Minimalism & Brass Highlights</p>
+                        <div class="flex items-center justify-between border-t border-brand-border/60 pt-4">
+                            <span class="text-xs text-brand-gold font-medium">View Concept & Specs <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <span class="text-xs text-brand-muted">3,400 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-item kitchen group glass-card rounded-2xl overflow-hidden cursor-pointer" onclick="openProjectModal('kitchen')">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Modular Kitchen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 backdrop-blur-md text-brand-gold text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-brand-gold/30">Modular Kitchen</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-light group-hover:text-brand-gold transition-colors mb-1">Nero Marquina Culinary Suite</h3>
+                        <p class="text-xs text-brand-muted">Beverly Hills, CA • Smart Italian Marble Kitchen</p>
+                        <div class="flex items-center justify-between border-t border-brand-border/60 pt-4">
+                            <span class="text-xs text-brand-gold font-medium">View Concept & Specs <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <span class="text-xs text-brand-muted">650 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-item commercial group glass-card rounded-2xl overflow-hidden cursor-pointer" onclick="openProjectModal('office')">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Executive Office" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 backdrop-blur-md text-brand-gold text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-brand-gold/30">Commercial</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-light group-hover:text-brand-gold transition-colors mb-1">Apex Capital Executive HQ</h3>
+                        <p class="text-xs text-brand-muted">Chicago, IL • Ergonomic Luxury Office Space</p>
+                        <div class="flex items-center justify-between border-t border-brand-border/60 pt-4">
+                            <span class="text-xs text-brand-gold font-medium">View Concept & Specs <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <span class="text-xs text-brand-muted">8,200 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div class="project-item residential group glass-card rounded-2xl overflow-hidden cursor-pointer" onclick="openProjectModal('bedroom')">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="Bedroom Suite" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 backdrop-blur-md text-brand-gold text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-brand-gold/30">Bedroom</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-light group-hover:text-brand-gold transition-colors mb-1">Serenity Sanctuary Master Bedroom</h3>
+                        <p class="text-xs text-brand-muted">Miami, FL • Organic Textures & Mood Lighting</p>
+                        <div class="flex items-center justify-between border-t border-brand-border/60 pt-4">
+                            <span class="text-xs text-brand-gold font-medium">View Concept & Specs <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <span class="text-xs text-brand-muted">950 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 5 -->
+                <div class="project-item residential group glass-card rounded-2xl overflow-hidden cursor-pointer" onclick="openProjectModal('villa')">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern Villa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 backdrop-blur-md text-brand-gold text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-brand-gold/30">Residential</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-light group-hover:text-brand-gold transition-colors mb-1">Oak & Quartz Waterfront Villa</h3>
+                        <p class="text-xs text-brand-muted">Austin, TX • Modern Architectural Residence</p>
+                        <div class="flex items-center justify-between border-t border-brand-border/60 pt-4">
+                            <span class="text-xs text-brand-gold font-medium">View Concept & Specs <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <span class="text-xs text-brand-muted">5,100 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 6 -->
+                <div class="project-item commercial group glass-card rounded-2xl overflow-hidden cursor-pointer" onclick="openProjectModal('lounge')">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Boutique Lounge" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 backdrop-blur-md text-brand-gold text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-brand-gold/30">Commercial</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-light group-hover:text-brand-gold transition-colors mb-1">Aura Private Member Lounge</h3>
+                        <p class="text-xs text-brand-muted">London, UK • Warm Ambient Hospitality Design</p>
+                        <div class="flex items-center justify-between border-t border-brand-border/60 pt-4">
+                            <span class="text-xs text-brand-gold font-medium">View Concept & Specs <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            <span class="text-xs text-brand-muted">4,000 sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS & PRICING SECTION ================= -->
+    <section id="products" class="py-24 bg-brand-surface relative border-t border-brand-border/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold">Custom Interiors & Products</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-light">Tailored <span class="gold-gradient-text italic">Products & Solutions</span></h2>
+                <p class="text-brand-muted text-sm">Explore our signature handcrafted interior elements and package offerings. Transparent starting quotes with custom configuration options.</p>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Product 1 -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Bespoke Sofa" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-brand-dark/80 text-brand-gold text-[10px] px-2 py-1 rounded border border-brand-gold/30">Custom Made</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-brand-light text-lg mb-1">Italian Velvet Modular Sofa</h3>
+                        <p class="text-xs text-brand-muted mb-4">High-density ergonomic memory foam with solid oak structure and stain-resistant velvet fabric.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 pt-3 border-t border-brand-border/60">
+                            <span class="text-xs text-brand-muted">Starting from</span>
+                            <span class="font-serif font-bold text-brand-gold text-xl">$3,200</span>
+                        </div>
+                        <button onclick="requestQuote('Italian Velvet Modular Sofa')" class="w-full border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark font-medium text-xs uppercase tracking-wider py-2.5 rounded-lg transition-colors">
+                            <i class="fa-solid fa-calculator mr-1"></i> Get Quote
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                            <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80" alt="Modular Wardrobes" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-brand-dark/80 text-brand-gold text-[10px] px-2 py-1 rounded border border-brand-gold/30">Custom Fitting</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-brand-light text-lg mb-1">Glass & Walnut Walk-In Wardrobe</h3>
+                        <p class="text-xs text-brand-muted mb-4">Integrated LED channel lighting, soft-close Blum hardware, tinted tempered glass doors.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 pt-3 border-t border-brand-border/60">
+                            <span class="text-xs text-brand-muted">Starting from</span>
+                            <span class="font-serif font-bold text-brand-gold text-xl">$5,800</span>
+                        </div>
+                        <button onclick="requestQuote('Glass & Walnut Walk-In Wardrobe')" class="w-full border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark font-medium text-xs uppercase tracking-wider py-2.5 rounded-lg transition-colors">
+                            <i class="fa-solid fa-calculator mr-1"></i> Get Quote
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                            <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80" alt="Lighting" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-brand-dark/80 text-brand-gold text-[10px] px-2 py-1 rounded border border-brand-gold/30">Smart Tech</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-brand-light text-lg mb-1">Architectural Smart Lighting Suite</h3>
+                        <p class="text-xs text-brand-muted mb-4">Automated mood scene lighting, magnetic ceiling tracks, and warm dimmed LED coves.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 pt-3 border-t border-brand-border/60">
+                            <span class="text-xs text-brand-muted">Starting from</span>
+                            <span class="font-serif font-bold text-brand-gold text-xl">$2,400</span>
+                        </div>
+                        <button onclick="requestQuote('Architectural Smart Lighting Suite')" class="w-full border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark font-medium text-xs uppercase tracking-wider py-2.5 rounded-lg transition-colors">
+                            <i class="fa-solid fa-calculator mr-1"></i> Get Quote
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border border-brand-border">
+                    <div>
+                        <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                            <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=600&q=80" alt="Wall Paneling" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-brand-dark/80 text-brand-gold text-[10px] px-2 py-1 rounded border border-brand-gold/30">Artisan Finish</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-brand-light text-lg mb-1">Acoustic Fluted Wood Paneling</h3>
+                        <p class="text-xs text-brand-muted mb-4">Sound-dampening natural oak slatted wall installations tailored for living rooms & suites.</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between mb-4 pt-3 border-t border-brand-border/60">
+                            <span class="text-xs text-brand-muted">Starting from</span>
+                            <span class="font-serif font-bold text-brand-gold text-xl">$1,800</span>
+                        </div>
+                        <button onclick="requestQuote('Acoustic Fluted Wood Paneling')" class="w-full border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark font-medium text-xs uppercase tracking-wider py-2.5 rounded-lg transition-colors">
+                            <i class="fa-solid fa-calculator mr-1"></i> Get Quote
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Custom Full-Home Interior Package Banner -->
+            <div class="mt-12 glass-panel p-8 rounded-2xl border border-brand-gold/30 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="bg-brand-gold/20 text-brand-gold text-xs px-3 py-1 rounded-full uppercase tracking-wider font-semibold">Turnkey Solution</span>
+                    <h3 class="font-serif text-2xl font-bold text-brand-light">Complete Turnkey Home Interior Package</h3>
+                    <p class="text-xs text-brand-muted max-w-xl">Full end-to-end design, modular kitchen, luxury bedrooms, living hall styling, ceiling work, and automated lighting. Includes dedicated site manager.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                    <button onclick="openBookingModal()" class="gold-gradient-bg text-brand-dark font-semibold text-xs tracking-wider uppercase px-6 py-3.5 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap">
+                        Book Home Consultation
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS & CLIENT REVIEWS ================= -->
+    <section class="py-24 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold block mb-2">Client Testimonials</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-light">Endorsed By <span class="gold-gradient-text italic">Discerning Homeowners</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Review 1 -->
+                <div class="glass-card p-6 rounded-2xl border border-brand-border flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-brand-gold text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs text-brand-muted italic leading-relaxed">
+                            "Aura & Oak completely reshaped our duplex penthouse. Victoria's attention to acoustic control and concealed warm lighting transformed our living room into a serene gallery. Handled on time and within budget."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 mt-4 border-t border-brand-border/50">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Client" class="w-10 h-10 rounded-full object-cover border border-brand-gold/40">
+                        <div>
+                            <h4 class="font-semibold text-xs text-brand-light">Sophia Sterling</h4>
+                            <p class="text-[10px] text-brand-muted">Penthouse Owner • Tribeca, NY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="glass-card p-6 rounded-2xl border border-brand-border flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-brand-gold text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs text-brand-muted italic leading-relaxed">
+                            "The 3D photorealistic visualization phase left zero surprises. The finished modular kitchen matches the initial renders precisely. The Italian marble craftsmanship is exquisite!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 mt-4 border-t border-brand-border/50">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Client" class="w-10 h-10 rounded-full object-cover border border-brand-gold/40">
+                        <div>
+                            <h4 class="font-semibold text-xs text-brand-light">Marcus & Elena Thorne</h4>
+                            <p class="text-[10px] text-brand-muted">Villa Residence • Austin, TX</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="glass-card p-6 rounded-2xl border border-brand-border flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-brand-gold text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs text-brand-muted italic leading-relaxed">
+                            "They designed our executive corporate headquarters. The balance of warm hospitality aesthetics with high-efficiency workspaces has dramatically raised team morale."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 mt-4 border-t border-brand-border/50">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Client" class="w-10 h-10 rounded-full object-cover border border-brand-gold/40">
+                        <div>
+                            <h4 class="font-semibold text-xs text-brand-light">David Harrison</h4>
+                            <p class="text-[10px] text-brand-muted">Managing Director • Apex Capital</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FREQUENTLY ASKED QUESTIONS ================= -->
+    <section id="faq" class="py-24 bg-brand-surface relative border-t border-brand-border/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-3">
+                <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold">Clear Transparency</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-light">Frequently Asked <span class="gold-gradient-text italic">Questions</span></h2>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+                
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-brand-border">
+                    <button onclick="toggleFaq(1)" class="w-full text-left p-5 font-serif text-base font-semibold text-brand-light flex items-center justify-between">
+                        <span>How does the interior design consultation process work?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-gold text-xs transition-transform duration-300" id="faq-icon-1"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-xs text-brand-muted leading-relaxed border-t border-brand-border/40" id="faq-answer-1">
+                        We start with an initial discovery consultation (in-person or virtual) to review your spatial needs, style preferences, timeline, and budget. Following this, we present a 3D mood concept board, space plan layout, and detailed itemized quote.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-brand-border">
+                    <button onclick="toggleFaq(2)" class="w-full text-left p-5 font-serif text-base font-semibold text-brand-light flex items-center justify-between">
+                        <span>What is the typical timeline for a full residential project?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-gold text-xs transition-transform duration-300" id="faq-icon-2"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-xs text-brand-muted leading-relaxed border-t border-brand-border/40" id="faq-answer-2">
+                        Timelines vary depending on scope: single-room styling or modular kitchen upgrades take 3-5 weeks, while full turnkey luxury home interior projects take between 8 to 14 weeks from 3D approval to final handover.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-brand-border">
+                    <button onclick="toggleFaq(3)" class="w-full text-left p-5 font-serif text-base font-semibold text-brand-light flex items-center justify-between">
+                        <span>Can I customize materials and color schemes?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-gold text-xs transition-transform duration-300" id="faq-icon-3"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-xs text-brand-muted leading-relaxed border-t border-brand-border/40" id="faq-answer-3">
+                        Absolutely. All modular cabinetry, upholstery fabrics, wall treatments, stone selections, and lighting fixtures are fully customizable. We provide physical material swatches for your approval during design development.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-xl overflow-hidden border border-brand-border">
+                    <button onclick="toggleFaq(4)" class="w-full text-left p-5 font-serif text-base font-semibold text-brand-light flex items-center justify-between">
+                        <span>Do you provide warranties on interior products & fittings?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-gold text-xs transition-transform duration-300" id="faq-icon-4"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-xs text-brand-muted leading-relaxed border-t border-brand-border/40" id="faq-answer-4">
+                        Yes, all modular furniture and custom wardrobes come with a 10-year structural warranty, while hardware fittings (hinges, drawer runners) carry lifetime manufacturer warranties.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT & CONSULTATION SECTION ================= -->
+    <section id="contact" class="py-24 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Contact Details -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold block mb-2">Get In Touch</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-light">Start Your <span class="gold-gradient-text italic">Spatial Journey</span></h2>
+                        <p class="text-brand-muted text-xs sm:text-sm mt-3">Visit our flagship interior gallery or book a direct technical consultation with our principal design team.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full border border-brand-gold/40 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-brand-gold text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-brand-light">Design Studio & Showroom</h4>
+                                <p class="text-xs text-brand-muted mt-1">740 Park Avenue, Suite 12B<br>Manhattan, NY 10021</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full border border-brand-gold/40 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock text-brand-gold text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-brand-light">Studio Business Hours</h4>
+                                <p class="text-xs text-brand-muted mt-1">Mon - Fri: 9:00 AM - 7:00 PM<br>Saturday: 10:00 AM - 5:00 PM (By Appointment)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full border border-brand-gold/40 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone text-brand-gold text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-brand-light">Direct Calling Line</h4>
+                                <a href="tel:+18005559090" class="text-xs text-brand-gold hover:underline block mt-1">+1 (800) 555-9090</a>
+                                <a href="mailto:design@auraoakstudio.com" class="text-xs text-brand-muted hover:underline">design@auraoakstudio.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Instant Call Link -->
+                    <div class="p-4 rounded-xl border border-brand-gold/30 bg-brand-surface flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-brand-light">Need immediate guidance?</p>
+                            <p class="text-[10px] text-brand-muted">Speak live with an interior architect</p>
+                        </div>
+                        <a href="tel:+18005559090" class="gold-gradient-bg text-brand-dark px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center gap-2">
+                            <i class="fa-solid fa-phone-flip"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 glass-panel p-8 rounded-2xl border border-brand-border">
+                    <h3 class="font-serif text-2xl font-bold text-brand-light mb-6">Schedule Design Consultation</h3>
+                    
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block mb-1">Your Full Name</label>
+                                <input type="text" required placeholder="Elena Vance" class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-3 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block mb-1">Phone Number</label>
+                                <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-3 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block mb-1">Email Address</label>
+                                <input type="email" required placeholder="elena@example.com" class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-3 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block mb-1">Project Type</label>
+                                <select class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-3 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                                    <option>Full Home Interior</option>
+                                    <option>Modular Kitchen</option>
+                                    <option>Master Bedroom</option>
+                                    <option>Commercial Office</option>
+                                    <option>Custom Furniture</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block mb-1">Estimated Budget Range</label>
+                            <select class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-3 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                                <option>$15,000 - $30,000</option>
+                                <option>$30,000 - $60,000</option>
+                                <option>$60,000 - $120,000</option>
+                                <option>$120,000+</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block mb-1">Project Details & Vision</label>
+                            <textarea rows="4" placeholder="Tell us about room dimensions, style preferences (e.g. Modern Minimalist, Italian Classic), and timeline..." class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-3 text-xs text-brand-light focus:outline-none focus:border-brand-gold"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full gold-gradient-bg text-brand-dark font-bold text-xs uppercase tracking-widest py-4 rounded-lg hover:opacity-90 transition-opacity">
+                            Submit Consultation Request
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-brand-dark border-t border-brand-border/60 py-12 text-brand-muted text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full border border-brand-gold/40 flex items-center justify-center">
+                    <i class="fa-solid fa-compass-drafting text-brand-gold text-xs"></i>
+                </div>
+                <span class="font-serif text-lg font-bold gold-gradient-text uppercase">Aura & Oak</span>
+            </div>
+
+            <p>© 2024 Aura & Oak Studio Inc. All rights reserved. Crafted for modern spatial elegance.</p>
+
+            <div class="flex gap-4 text-base">
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-houzz"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING QUICK ACTIONS ================= -->
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/18005559090?text=Hello%20Aura%20%26%20Oak%20Studio!%20I%20am%20interested%20in%20an%20interior%20design%20consultation." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 left-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Floating AI Chatbot Button Toggle -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button onclick="toggleChatbot()" class="gold-gradient-bg text-brand-dark w-14 h-14 rounded-full flex items-center justify-center shadow-2xl pulse-gold hover:scale-110 transition-transform">
+            <i class="fa-solid fa-robot text-xl"></i>
+        </button>
+    </div>
+
+    <!-- ================= INTERACTIVE AI ASSISTANT CHATBOT DRAWER ================= -->
+    <div id="ai-chatbot" class="fixed bottom-24 right-6 z-50 w-80 sm:w-96 glass-panel rounded-2xl border border-brand-gold/40 shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-none" style="height: 520px;">
+        
+        <!-- Chatbot Header -->
+        <div class="bg-brand-surface p-4 border-b border-brand-border flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full gold-gradient-bg flex items-center justify-center text-brand-dark font-bold text-sm">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <div>
+                    <h4 class="font-serif font-bold text-sm text-brand-light">Aura Design AI</h4>
+                    <span class="text-[9px] text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Virtual Assistant Online
+                    </span>
+                </div>
+            </div>
+            <button onclick="toggleChatbot()" class="text-brand-muted hover:text-brand-light text-base">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+            <!-- Initial AI Welcome -->
+            <div class="flex items-start gap-2 max-w-[85%]">
+                <div class="w-6 h-6 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center text-[10px] text-brand-gold shrink-0 mt-1">AI</div>
+                <div class="bg-brand-card p-3 rounded-2xl rounded-tl-none border border-brand-border text-brand-light leading-relaxed">
+                    Welcome to Aura & Oak! I am your AI Virtual Design Assistant. How can I help you today?
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick AI Prompt Chips -->
+        <div class="px-3 py-2 border-t border-brand-border/40 bg-brand-surface/50 flex gap-2 overflow-x-auto text-[10px] whitespace-nowrap">
+            <button onclick="sendQuickPrompt('Estimate Kitchen Cost')" class="border border-brand-gold/30 text-brand-gold px-2.5 py-1 rounded-full hover:bg-brand-gold/10">💰 Kitchen Cost?</button>
+            <button onclick="sendQuickPrompt('Design Styles Guide')" class="border border-brand-gold/30 text-brand-gold px-2.5 py-1 rounded-full hover:bg-brand-gold/10">🎨 Design Styles</button>
+            <button onclick="sendQuickPrompt('Project Timeline')" class="border border-brand-gold/30 text-brand-gold px-2.5 py-1 rounded-full hover:bg-brand-gold/10">⏱️ Timelines</button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form onsubmit="handleChatSubmit(event)" class="p-3 bg-brand-surface border-t border-brand-border flex gap-2">
+            <input type="text" id="chat-input" placeholder="Ask about materials, prices, styles..." class="flex-1 bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+            <button type="submit" class="gold-gradient-bg text-brand-dark px-3.5 py-2 rounded-lg font-bold text-xs">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- PROJECT DETAIL MODAL WITH BEFORE/AFTER SLIDER -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-panel max-w-4xl w-full rounded-2xl border border-brand-gold/40 overflow-hidden my-8 relative">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 z-20 bg-brand-dark/80 text-brand-light hover:text-brand-gold w-9 h-9 rounded-full flex items-center justify-center border border-brand-border">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="p-6 sm:p-8 space-y-6 max-h-[85vh] overflow-y-auto">
+                <div>
+                    <span id="modal-category" class="text-brand-gold text-xs uppercase tracking-widest font-semibold">Residential</span>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-4xl font-bold text-brand-light mt-1">Project Details</h3>
+                    <p id="modal-location" class="text-xs text-brand-muted mt-1">Location Details</p>
+                </div>
+
+                <!-- Interactive Before / After Slider Component -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-brand-muted uppercase tracking-wider">
+                        <span><i class="fa-solid fa-sliders text-brand-gold"></i> Interactive Transformation: Drag Slider</span>
+                        <span class="text-brand-gold">Before / After</span>
+                    </div>
+
+                    <div class="ba-slider h-80 sm:h-96 rounded-xl border border-brand-border select-none" id="ba-container">
+                        <!-- After Image (Base) -->
+                        <img id="modal-img-after" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="After Design">
+                        <!-- Before Image (Overlay) -->
+                        <div class="ba-resize" id="ba-resize">
+                            <img id="modal-img-before" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" alt="Before Design">
+                        </div>
+                        <!-- Range Controller Input -->
+                        <input type="range" min="0" max="100" value="50" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10" id="ba-range" oninput="updateBeforeAfter(this.value)">
+                        <!-- Divider Line handle -->
+                        <div class="absolute top-0 bottom-0 w-0.5 bg-brand-gold pointer-events-none" id="ba-line" style="left: 50%;">
+                            <div class="w-8 h-8 rounded-full gold-gradient-bg text-brand-dark flex items-center justify-center font-bold text-xs shadow-xl -ml-4 top-1/2 -translate-y-1/2 absolute">
+                                <i class="fa-solid fa-code-compare"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Specs & Concept -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-brand-border/60">
+                    <div>
+                        <h4 class="font-serif font-bold text-brand-light text-base mb-2">Design Concept</h4>
+                        <p id="modal-concept" class="text-xs text-brand-muted leading-relaxed">
+                            Bespoke architectural layout focusing on maximizing natural daylight, concealed storage solutions, and acoustic wood paneling.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-serif font-bold text-brand-light text-base mb-2">Specifications</h4>
+                        <ul id="modal-specs" class="text-xs text-brand-muted space-y-2">
+                            <!-- Filled dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-4 border-t border-brand-border/60">
+                    <button onclick="closeProjectModal(); openBookingModal()" class="gold-gradient-bg text-brand-dark font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-full">
+                        Request Similar Design
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING / QUOTE MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel max-w-lg w-full rounded-2xl border border-brand-gold/40 p-6 sm:p-8 relative">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-brand-muted hover:text-brand-light">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <h3 class="font-serif text-2xl font-bold text-brand-light mb-2" id="booking-modal-title">Book Consultation</h3>
+            <p class="text-xs text-brand-muted mb-6" id="booking-modal-subtitle">Reserve a slot with senior interior architect Victoria Vance.</p>
+
+            <form onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <input type="hidden" id="quote-product-name">
+                <div>
+                    <label class="text-[10px] uppercase tracking-wider text-brand-muted font-semibold block mb-1">Full Name</label>
+                    <input type="text" required placeholder="Alex Morgan" class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-2.5 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                </div>
+                <div>
+                    <label class="text-[10px] uppercase tracking-wider text-brand-muted font-semibold block mb-1">Phone Number</label>
+                    <input type="tel" required placeholder="+1 (555) 123-4567" class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-2.5 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-brand-muted font-semibold block mb-1">Preferred Date</label>
+                        <input type="date" required class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-2.5 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-brand-muted font-semibold block mb-1">Time Slot</label>
+                        <select class="w-full bg-brand-dark border border-brand-border rounded-lg px-4 py-2.5 text-xs text-brand-light focus:outline-none focus:border-brand-gold">
+                            <option>10:00 AM</option>
+                            <option>02:00 PM</option>
+                            <option>05:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full gold-gradient-bg text-brand-dark font-bold text-xs uppercase tracking-widest py-3.5 rounded-lg hover:opacity-90 transition-opacity mt-4">
+                    Confirm Reservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-24 right-6 z-50 glass-panel px-6 py-4 rounded-xl border border-brand-gold/60 text-brand-light text-xs font-semibold flex items-center gap-3 transition-all duration-300 transform translate-x-full opacity-0">
+        <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+        <span id="toast-message">Action completed successfully!</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        /* Navbar Mobile Toggle */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        /* Hero Carousel Logic */
+        let currentSlide = 0;
+        const slides = [
+            { bg: 'hero-bg-1', title: 'The Grand Azure Penthouse', desc: 'Manhattan, NY • Minimalist Luxury' },
+            { bg: 'hero-bg-2', title: 'Oak & Quartz Villa', desc: 'Austin, TX • Architectural Residence' },
+            { bg: 'hero-bg-3', title: 'Serenity Sanctuary Suite', desc: 'Miami, FL • Organic Master Bedroom' }
+        ];
+
+        function setHeroSlide(index) {
+            currentSlide = index;
+            slides.forEach((slide, i) => {
+                const el = document.getElementById(slide.bg);
+                if (i === index) {
+                    el.classList.remove('opacity-0');
+                    el.classList.add('opacity-100');
+                } else {
+                    el.classList.remove('opacity-100');
+                    el.classList.add('opacity-0');
+                }
+            });
+            document.getElementById('hero-card-title').innerText = slides[index].title;
+            document.getElementById('hero-card-desc').innerText = slides[index].desc;
+        }
+
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            setHeroSlide(currentSlide);
+        }, 6000);
+
+        /* Portfolio Filters */
+        function filterProjects(category) {
+            const buttons = document.querySelectorAll('.project-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-gold', 'text-brand-dark');
+                btn.classList.add('text-brand-muted', 'border-brand-border');
+            });
+            event.target.classList.add('bg-brand-gold', 'text-brand-dark');
+
+            const items = document.querySelectorAll('.project-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        /* Portfolio Modal Data & Logic */
+        const projectData = {
+            penthouse: {
+                title: 'The Velvet Skyline Penthouse',
+                category: 'Residential',
+                location: 'Manhattan, NY',
+                afterImg: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+                beforeImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
+                concept: 'A full-scale structural overhaul combining brushed brass accents, soft ambient warm channels, and custom modular velvet lounge furniture.',
+                specs: ['• Material: Walnut veneer & Brushed Brass', '• Flooring: Italian Chevron Oak', '• Smart Tech: Lutron Automated Scene Lighting']
+            },
+            kitchen: {
+                title: 'Nero Marquina Culinary Suite',
+                category: 'Modular Kitchen',
+                location: 'Beverly Hills, CA',
+                afterImg: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80',
+                beforeImg: 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80',
+                concept: 'Monolithic black marble island combined with hidden pantry doors and integrated high-end Gaggenau appliances.',
+                specs: ['• Countertops: Nero Marquina Quartz', '• Cabinetry: Matte Anti-Fingerprint Laminate', '• Hardware: Blum Soft-Close Systems']
+            },
+            office: {
+                title: 'Apex Capital Executive HQ',
+                category: 'Commercial Space',
+                location: 'Chicago, IL',
+                afterImg: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+                beforeImg: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80',
+                concept: 'Designed for high productivity and acoustic quietness. Features glass partition walls, acoustic slatted paneling, and ergonomic leather seating.',
+                specs: ['• Soundproofing: Class-A Acoustic Felt Wall Systems', '• Desk Finishes: Solid Black Walnut', '• Area: 8,200 sq.ft']
+            },
+            bedroom: {
+                title: 'Serenity Sanctuary Master Suite',
+                category: 'Bedroom',
+                location: 'Miami, FL',
+                afterImg: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80',
+                beforeImg: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=80',
+                concept: 'Organic zen atmosphere utilizing limewash plaster walls, neutral linen draping, and soft cove lighting.',
+                specs: ['• Wall Finish: Custom Roman Clay Limewash', '• Bedframe: Hand-upholstered Bouclé', '• Lighting: Dim-to-Warm Architectural Coves']
+            },
+            villa: {
+                title: 'Oak & Quartz Waterfront Villa',
+                category: 'Residential',
+                location: 'Austin, TX',
+                afterImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+                beforeImg: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+                concept: 'Harmonizing indoor living with lakeside views using floor-to-ceiling glass, natural slate stone, and warm timber.',
+                specs: ['• Stone: Natural Quartzite', '• Glazing: High-Thermal Insulated Glass', '• Area: 5,100 sq.ft']
+            },
+            lounge: {
+                title: 'Aura Private Member Lounge',
+                category: 'Commercial',
+                location: 'London, UK',
+                afterImg: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+                beforeImg: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
+                concept: 'Intimate hospitality atmosphere featuring rich velvet seating, moody bronze mirrors, and custom brass bar fixtures.',
+                specs: ['• Seating: Custom Emerald Velvet Booths', '• Bar: Backlit Onyx Marble', '• Capacity: 120 Guests']
+            }
+        };
+
+        function openProjectModal(key) {
+            const data = projectData[key] || projectData['penthouse'];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-category').innerText = data.category;
+            document.getElementById('modal-location').innerText = data.location;
+            document.getElementById('modal-concept').innerText = data.concept;
+            document.getElementById('modal-img-after').src = data.afterImg;
+            document.getElementById('modal-img-before').src = data.beforeImg;
+
+            const specsList = document.getElementById('modal-specs');
+            specsList.innerHTML = '';
+            data.specs.forEach(s => {
+                const li = document.createElement('li');
+                li.innerText = s;
+                specsList.appendChild(li);
+            });
+
+            // Reset slider to 50%
+            updateBeforeAfter(50);
+            document.getElementById('ba-range').value = 50;
+
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        function updateBeforeAfter(val) {
+            document.getElementById('ba-resize').style.width = val + '%';
+            document.getElementById('ba-line').style.left = val + '%';
+        }
+
+        /* FAQ Accordion Toggle */
+        function toggleFaq(id) {
+            const answer = document.getElementById(`faq-answer-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        /* Consultation / Quote Modals */
+        function openBookingModal() {
+            document.getElementById('booking-modal-title').innerText = 'Book Free Consultation';
+            document.getElementById('booking-modal-subtitle').innerText = 'Reserve a slot with senior interior architect Victoria Vance.';
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function requestQuote(productName) {
+            document.getElementById('booking-modal-title').innerText = `Quote Request: ${productName}`;
+            document.getElementById('booking-modal-subtitle').innerText = 'Fill in your contact details to receive an itemized quote & material sample book.';
+            document.getElementById('quote-product-name').value = productName;
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 4000);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showToast('Thank you! Your design consultation request has been sent.');
+            e.target.reset();
+        }
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            showToast('Consultation request confirmed! We will reach out within 2 hours.');
+            e.target.reset();
+        }
+
+        /* Interactive AI Chatbot Logic */
+        let isChatOpen = false;
+
+        function toggleChatbot() {
+            const chat = document.getElementById('ai-chatbot');
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chat.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+            } else {
+                chat.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const msgBox = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            
+            if (sender === 'user') {
+                div.className = 'flex items-start justify-end gap-2 max-w-[85%] ml-auto';
+                div.innerHTML = `
+                    <div class="bg-brand-gold text-brand-dark p-3 rounded-2xl rounded-tr-none font-medium leading-relaxed">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                div.className = 'flex items-start gap-2 max-w-[85%]';
+                div.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center text-[10px] text-brand-gold shrink-0 mt-1">AI</div>
+                    <div class="bg-brand-card p-3 rounded-2xl rounded-tl-none border border-brand-border text-brand-light leading-relaxed">
+                        ${text}
+                    </div>
+                `;
+            }
+            msgBox.appendChild(div);
+            msgBox.scrollTop = msgBox.scrollHeight;
+        }
+
+        function getAIResponse(input) {
+            const query = input.toLowerCase();
+            if (query.includes('kitchen') || query.includes('cost')) {
+                return "Our bespoke modular kitchens start around $5,800. We utilize Blum soft-close fittings and Italian quartz counters. Would you like to book a 3D planning consultation?";
+            } else if (query.includes('style') || query.includes('design')) {
+                return "We specialize in Warm Minimalist, Contemporary Italian, and Organic Luxury styles. Explore our Portfolio section above to see real transformations!";
+            } else if (query.includes('timeline') || query.includes('time')) {
+                return "Single rooms take 3-4 weeks. Complete home interiors take 8-12 weeks from 3D design sign-off to installation.";
+            } else if (query.includes('consult') || query.includes('book')) {
+                return "You can book a free consultation by clicking the 'Book Consultation' button at the top right, or directly call us at +1 (800) 555-9090!";
+            } else {
+                return "Thank you for reaching out! Our principal designer Victoria Vance can guide you on custom materials, pricing, and spatial layouts. Would you like us to call you back?";
+            }
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage('user', text);
+            input.value = '';
+
+            setTimeout(() => {
+                const aiReply = getAIResponse(text);
+                appendMessage('ai', aiReply);
+            }, 600);
+        }
+
+        function sendQuickPrompt(promptText) {
+            appendMessage('user', promptText);
+            setTimeout(() => {
+                const aiReply = getAIResponse(promptText);
+                appendMessage('ai', aiReply);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
